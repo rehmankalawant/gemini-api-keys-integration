@@ -1,17 +1,15 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
 import "./globals.css"
-import { cn } from "@/lib/utils"
 import { Providers } from "@/components/providers"
 import { fontVariables } from "@/lib/fonts"
 import { META_THEME_COLORS } from "@/app/configs/site"
 import Script from "next/script"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+// const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+// const fontMono = Geist_Mono({
+//   subsets: ["latin"],
+//   variable: "--font-mono",
+// })
 
 // Thanks @shadcn-ui, @tailwindcss
 const darkModeScript = String.raw`
@@ -57,9 +55,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-       className={fontVariables}
-       >
+      <body className={fontVariables}>
         <Providers>{children}</Providers>
       </body>
     </html>

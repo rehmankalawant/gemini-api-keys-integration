@@ -1,7 +1,6 @@
 "use client"
 
 import { useTheme } from "next-themes"
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 import { Button } from "./ui/button"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import { META_THEME_COLORS } from "@/app/configs/site"
@@ -39,6 +38,6 @@ export function ThemeToggle() {
         <Sun className="hidden [html.light_&]:block" aria-hidden />
       </Button>
       {/* <SiteTopNav /> */}
-      </>
+    </>
   )
 }

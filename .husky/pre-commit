@@ -1,0 +1,11 @@
+echo "Running ⚓ lint-staged on staged files . . ."
+
+npm run lint:staged
+
+echo "Linting Completed ✅ , Proceeding with type check . . ."
+
+echo "Running ⚓ type check on staged files . . ."
+
+npm run typecheck
+
+echo "Type Check Completed ✅ , Proceeding with commit . . ."

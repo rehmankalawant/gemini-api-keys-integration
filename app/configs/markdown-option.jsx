@@ -61,11 +61,9 @@ export const options = {
     ),
   },
 
-
   tbody: {
     props: {
-      className:
-        "text-red-500",
+      className: "text-red-500",
     },
   },
 }

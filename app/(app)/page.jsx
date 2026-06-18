@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react"
 import Markdown from "markdown-to-jsx"
 import CodeBlock from "@/components/ui/code-block"
-import { Button } from "@/components/ui/button"
-import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { options } from "@/app/configs/markdown-option"
 import { Main, MessageBubble, ChatText, ChatContent } from "@/components/chat"
 import { StripedSeparator } from "@/components/striped-separator"
 import Loader from "@/components/ui/loader"
+import InputArea from "@/components/input-area"
 
 export default function Home() {
   const [search, setSearch] = useState("")
@@ -93,7 +91,7 @@ export default function Home() {
             const text =
               parsed?.candidates?.[0]?.content?.parts?.[0]?.text || ""
 
-            // console.log(accumulatedAnswer) //checked
+            console.log(text) //checked
 
             // accumulatedAnswer += text
 
@@ -104,7 +102,9 @@ export default function Home() {
 
               setResponse((prev) =>
                 prev.map((item) =>
-                  item.id === assistantId ? { ...item, loading: false } : item
+                  item.id === assistantId
+                    ? { ...item, answer: accumulatedAnswer, loading: false }
+                    : item
                 )
               )
 
@@ -143,123 +143,104 @@ export default function Home() {
     <>
       <div className="[--separator-height:--spacing(8)] **:data-[slot=main]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
         <div className="mx-auto md:max-w-3xl">
-          <div className="bg- min-h-screen text-background">
-            <div className="">
-              {response.map((item) => (
-                <div key={item.id}>
-                  <div className="border-b-none">
-                    {/* Date */}
-
-                    <Main className="">
-                      <StripedSeparator />
-                      <div className="screen-line-top flex justify-center py-2"></div>
-
-                      <ChatText className="w-full">
-                        <h4 className="my-auto text-center text-sm">
-                          {new Date(item.id).toLocaleDateString("en-GB", {
-                            weekday: "long",
-                            day: "numeric",
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </h4>
-                      </ChatText>
-
-                      <div className="screen-line-top flex justify-center py-2"></div>
-                    </Main>
+          <div className="bg- text-background min-h-screen">
+            {response.map((item) => (
+              <div key={item.id}>
+                <div className="border-b-none">
+                  <Main>
                     <StripedSeparator />
+                    <div className="screen-line-top flex justify-center py-2"></div>
+                    <ChatText className="w-full">
+                      {/* Date */}
+                      <h4 className="my-auto text-center text-sm">
+                        {new Date(item.id).toLocaleDateString("en-GB", {
+                          weekday: "long",
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </h4>
+                    </ChatText>
 
-                    <Main className="">
-                      <MessageBubble>
-                        {/* Question */}
-                        {item.question}
-                      </MessageBubble>
-                      <div className="screen-line-top flex justify-center py-2"></div>
-                    </Main>
+                    <div className="screen-line-top flex justify-center py-2"></div>
+                  </Main>
+                  <StripedSeparator />
 
-                    <Main className="">
-                      <ChatContent className="">
-                        {/* Answer */}
+                  <Main className="">
+                    <MessageBubble>
+                      {/* Question */}
+                      {item.question}
+                    </MessageBubble>
+                    <div className="screen-line-top flex justify-center py-2"></div>
+                  </Main>
 
-                        <div className="prose max-w-none prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-pink-600 prose-pre:bg-transparent prose-pre:px-6 prose-li:text-foreground">
-                          <div className="flex justify-start">
-                            {item.loading && !item.answer ? (
-                              <>
-                                <Loader />
-                                <span className="ms-2 text-muted-foreground">
-                                  generating response . . .
-                                </span>
-                              </>
-                            ) : (
-                              <Markdown
-                                className="w-full"
-                                options={{
-                                  overrides: {
-                                    ...options,
+                  <Main className="">
+                    <ChatContent className="">
+                      {/* Answer */}
 
-                                    code: {
-                                      component: ({ className, children }) => {
-                                        const match = /language-(\w+)/.exec(
-                                          className || ""
-                                        )
+                      <div className="prose prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-pink-600 prose-pre:bg-transparent prose-pre:px-6 prose-li:text-foreground max-w-none">
+                        <div className="flex justify-start">
+                          {item.loading && !item.answer ? (
+                            <>
+                              <Loader />
+                              <span className="text-muted-foreground ms-2">
+                                generating response . . .
+                              </span>
+                            </>
+                          ) : (
+                            <Markdown
+                              className="w-full"
+                              options={{
+                                overrides: {
+                                  ...options,
 
-                                        // Inline code
-                                        if (!match) {
-                                          return (
-                                            <code className="">{children}</code>
-                                          )
-                                        }
+                                  code: {
+                                    component: ({ className, children }) => {
+                                      const match = /language-(\w+)/.exec(
+                                        className || ""
+                                      )
 
-                                        // Code block
+                                      // Inline code
+                                      if (!match) {
                                         return (
-                                          <CodeBlock
-                                            language={match[1]}
-                                            code={String(children).replace(
-                                              /\n$/,
-                                              ""
-                                            )}
-                                          />
+                                          <code className="">{children}</code>
                                         )
-                                      },
+                                      }
+
+                                      // Code block
+                                      return (
+                                        <CodeBlock
+                                          language={match[1]}
+                                          code={String(children).replace(
+                                            /\n$/,
+                                            ""
+                                          )}
+                                        />
+                                      )
                                     },
                                   },
-                                }}
-                              >
-                                {item.answer}
-                              </Markdown>
-                            )}
-                          </div>
+                                },
+                              }}
+                            >
+                              {item.answer}
+                            </Markdown>
+                          )}
                         </div>
-                      </ChatContent>
-                    </Main>
-                  </div>
-                  {/* <Separator /> */}
+                      </div>
+                    </ChatContent>
+                  </Main>
                 </div>
-              ))}
-            </div>
-
-            {/* Input Area */}
-            <div className="bg- fixed bottom-6 left-1/2 z-50 w-full max-w-1/2 -translate-x-1/2 rounded-xl border p-1.5 text-foreground shadow-2xl backdrop-blur">
-              <Field orientation="horizontal" className="gap-3">
-                <Input
-                  placeholder="Ask anything..."
-                  value={search}
-                  disabled={loading}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="!focus:ring-0 border-none shadow-none focus:ring-blue-500 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" && !loading) {
-                      fetchAPI()
-                    }
-                  }}
-                />
-
-                <Button onClick={fetchAPI} disabled={loading}>
-                  {loading ? "Generating..." : "Ask"}
-                </Button>
-              </Field>
-            </div>
+              </div>
+            ))}
           </div>
+
+          {/* Input Area */}
+          <InputArea
+            search={search}
+            loading={loading}
+            setSearch={setSearch}
+            fetchAPI={fetchAPI}
+          />
         </div>
       </div>
       <div ref={bottomRef} />

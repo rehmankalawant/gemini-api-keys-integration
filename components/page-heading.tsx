@@ -28,7 +28,7 @@ export function PageHeadingTagline({
     <div
       data-slot="page-heading-tagline"
       className={cn(
-        "px-4 pb-2 font-heading text-sm/none font-medium tracking-wider text-muted-foreground",
+        "font-heading text-muted-foreground px-4 pb-2 text-sm/none font-medium tracking-wider",
         className
       )}
       {...props}
@@ -61,7 +61,7 @@ export function PageHeadingDescription({
     <p
       data-slot="page-heading-description"
       className={cn(
-        "p-4 text-base text-balance text-muted-foreground",
+        "text-muted-foreground p-4 text-base text-balance",
         className
       )}
       {...props}

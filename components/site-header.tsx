@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic"
 import Link from "next/link"
 
 import { MAIN_NAV } from "@/app/configs/site"
@@ -12,8 +11,8 @@ export function SiteHeader() {
   // Minimize data serialized to client component - only send necessary fields
 
   return (
-    <header className="sticky top-0 z-50 max-w-screen overflow-x-clip bg-background px-2 pt-(--header-pt) [--header-h:calc(var(--header-height)-var(--header-pt))] [--header-pt:--spacing(2)]">
-      <div className="screen-line-top screen-line-bottom mx-auto flex h-(--header-h) items-center justify-between gap-2 border-x border-line px-2 group-has-data-[slot=layout-wide]/layout:container after:z-1 after:transition-[background-color] sm:gap-4 md:max-w-3xl">
+    <header className="bg-background sticky top-0 z-50 max-w-screen overflow-x-clip px-2 pt-(--header-pt) [--header-h:calc(var(--header-height)-var(--header-pt))] [--header-pt:--spacing(2)]">
+      <div className="screen-line-top screen-line-bottom border-line mx-auto flex h-(--header-h) items-center justify-between gap-2 border-x px-2 group-has-data-[slot=layout-wide]/layout:container after:z-1 after:transition-[background-color] sm:gap-4 md:max-w-3xl">
         <div>
           <Link href="/" aria-label="Home">
             <RehmanLogo className="h-6 shrink-0" />

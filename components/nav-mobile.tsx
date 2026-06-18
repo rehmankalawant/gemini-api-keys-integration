@@ -55,7 +55,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
+                className="aria-[current=page]:bg-accent rounded-lg px-3 py-1.5 text-base"
                 onClick={() => handleOpenChange(false)}
               >
                 {link.title}
@@ -74,15 +74,15 @@ function NavMobileTrigger(
   props: Omit<React.ComponentProps<typeof Button>, "children">
 ) {
   return (
-    <Button 
-      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent"
+    <Button
+      className="group aria-expanded:bg-accent relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none"
       variant="ghost"
       size="icon-sm"
       aria-label="Toggle Menu"
       {...props}
     >
-      <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-[state=open]:translate-y-0.75 group-data-[state=open]:rotate-45" />
-      <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-[state=open]:-translate-y-0.75 group-data-[state=open]:-rotate-45" />
+      <span className="bg-foreground flex h-0.5 w-4 transform rounded-[1px] transition-transform group-data-[state=open]:translate-y-0.75 group-data-[state=open]:rotate-45" />
+      <span className="bg-foreground flex h-0.5 w-4 transform rounded-[1px] transition-transform group-data-[state=open]:-translate-y-0.75 group-data-[state=open]:-rotate-45" />
     </Button>
   )
 }

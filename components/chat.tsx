@@ -8,7 +8,7 @@ function Main({ className, ...props }: React.ComponentProps<"section">) {
     <section
       data-slot="main"
       className={cn(
-        "screen-line-top screen-line-bottom border-x border-line text-foreground",
+        "screen-line-top screen-line-bottom border-line text-foreground border-x",
         className
       )}
       {...props}
@@ -47,7 +47,7 @@ function MessageBubble({
       {...props}
     >
       <div className="flex justify-end">
-        <div className="rounded-3xl rounded-br-md bg-foreground px-4 py-2 text-background shadow-sm">
+        <div className="bg-foreground text-background rounded-3xl rounded-br-md px-4 py-2 shadow-sm">
           {children}
         </div>
       </div>
@@ -59,7 +59,7 @@ function TextSup({ className, ...props }: React.ComponentProps<"sup">) {
   return (
     <sup
       className={cn(
-        "top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground",
+        "text-muted-foreground top-[-0.75em] ml-1 text-sm font-medium tracking-normal",
         className
       )}
       {...props}
@@ -67,15 +67,12 @@ function TextSup({ className, ...props }: React.ComponentProps<"sup">) {
   )
 }
 
-function ChatDescription({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function ChatDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="chat-description"
       className={cn(
-        "py-4 text-base text-balance text-muted-foreground",
+        "text-muted-foreground py-4 text-base text-balance",
         className
       )}
       {...props}
@@ -89,11 +86,4 @@ function ChatContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export {
-  Main,
-  ChatContent,
-  ChatDescription,
-  MessageBubble,
-  ChatText,
-  TextSup,
-}
+export { Main, ChatContent, ChatDescription, MessageBubble, ChatText, TextSup }

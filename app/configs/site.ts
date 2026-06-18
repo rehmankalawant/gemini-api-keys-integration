@@ -1,6 +1,5 @@
 import type { Route } from "next"
-import type {NavItem} from "@/types/nav"
-
+import type { NavItem } from "@/types/nav"
 
 export const META_THEME_COLORS = {
   light: "#ffffff",
@@ -22,7 +21,7 @@ export const MAIN_NAV: NavItem<Route>[] = [
   },
   {
     title: "GITHUB",
-    href: "/github.com",
+    href: "https://github.com/rehmankalawant/gemini-api-keys-integration.git",
   },
 ]
 

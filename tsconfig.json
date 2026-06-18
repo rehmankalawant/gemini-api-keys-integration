@@ -29,7 +29,10 @@
     "**/*.tsx",
     "**/*.mts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-, "app/page.jsx", "app/(app)/page.jsx"  ],
+    ".next/dev/types/**/*.ts",
+    "app/page.jsx",
+    "app/(app)/page.jsx",
+    "components/input-area.jsx"
+  ],
   "exclude": ["node_modules"]
 }

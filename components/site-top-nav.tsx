@@ -11,7 +11,7 @@ export function SiteTopNav({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex w-fit items-center rounded-xl bg-popover py-1 pr-1 pl-2.5 shadow-md ring ring-foreground/10 sm:hidden dark:ring-foreground/20",
+        "bg-popover ring-foreground/10 dark:ring-foreground/20 flex w-fit items-center rounded-xl py-1 pr-1 pl-2.5 shadow-md ring sm:hidden",
         "*:data-[slot=command-menu-trigger]:min-w-20 *:data-[slot=command-menu-trigger]:gap-2 *:data-[slot=command-menu-trigger]:rounded-none *:data-[slot=command-menu-trigger]:border-none *:data-[slot=command-menu-trigger]:bg-transparent *:data-[slot=command-menu-trigger]:px-0 *:data-[slot=command-menu-trigger]:hover:bg-transparent *:data-[slot=command-menu-trigger]:active:scale-none",
         className
       )}

@@ -104,7 +104,7 @@ export default function Home() {
     <>
       <div className="[--separator-height:--spacing(8)] **:data-[slot=main]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
         <div className="mx-auto md:max-w-3xl">
-          <div className="bg- min-h-screen text-background">
+          <div className="bg- text-background min-h-screen">
             <div className="">
               {response.map((item) => (
                 <div key={item.id}>
@@ -142,7 +142,7 @@ export default function Home() {
                       <ChatContent className="">
                         {/* Answer */}
 
-                        <div className="prose max-w-none prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-pink-600 prose-pre:bg-transparent prose-pre:px-6 prose-li:text-foreground">
+                        <div className="prose prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-pink-600 prose-pre:bg-transparent prose-pre:px-6 prose-li:text-foreground max-w-none">
                           <div className="flex justify-start">
                             <Markdown
                               className="w-full"
@@ -191,7 +191,7 @@ export default function Home() {
             </div>
 
             {/* Input Area */}
-            <div className="bg- fixed bottom-6 left-1/2 z-50 w-full max-w-1/2 -translate-x-1/2 rounded-xl border p-1.5 text-foreground shadow-2xl backdrop-blur">
+            <div className="bg- text-foreground fixed bottom-6 left-1/2 z-50 w-full max-w-1/2 -translate-x-1/2 rounded-xl border p-1.5 shadow-2xl backdrop-blur">
               <Field orientation="horizontal" className="gap-3">
                 <Input
                   placeholder="Ask anything..."
@@ -627,7 +627,7 @@ This mock response validates:
   @apply relative;
   &:before {
     content: "";
-    @apply absolute top-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
+    @apply bg-line absolute top-0 left-[-100vw] -z-1 h-px w-[200vw];
   }
 }
 
@@ -635,7 +635,7 @@ This mock response validates:
   @apply relative;
   &:after {
     content: "";
-    @apply absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
+    @apply bg-line absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw];
   }
 }
 
@@ -672,7 +672,7 @@ This mock response validates:
   @apply relative h-8;
   &:before {
     content: "";
-    @apply absolute left-[-100vw] -z-1 h-full w-[200vw] diagonal-stripes;
+    @apply diagonal-stripes absolute left-[-100vw] -z-1 h-full w-[200vw];
   }
 }
 
@@ -682,7 +682,7 @@ This mock response validates:
 
   &:before {
     content: counter(step);
-    @apply absolute inline-flex size-6 items-center justify-center rounded-lg bg-muted text-center indent-0 text-[0.8125rem]/6 font-normal text-foreground max-md:left-0 md:-ml-10;
+    @apply bg-muted text-foreground absolute inline-flex size-6 items-center justify-center rounded-lg text-center indent-0 text-[0.8125rem]/6 font-normal max-md:left-0 md:-ml-10;
   }
 }
 
@@ -697,7 +697,7 @@ This mock response validates:
 }
 
 @utility code-inline {
-  @apply rounded-md border bg-muted/50 px-1 py-px font-mono text-sm font-normal whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap retina:border-[0.5px];
+  @apply bg-muted/50 retina:border-[0.5px] rounded-md border px-1 py-px font-mono text-sm font-normal whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap;
 }
 
 @utility prose-no-margin {
@@ -1020,7 +1020,7 @@ This mock response validates:
 
 @layer components {
   [data-rehype-pretty-code-figure] {
-    @apply relative my-[1.25em] rounded-xl bg-surface p-1 text-surface-foreground inset-ring-1 inset-ring-border/64;
+    @apply bg-surface text-surface-foreground inset-ring-border/64 relative my-[1.25em] rounded-xl p-1 inset-ring-1;
     @apply has-data-rehype-pretty-code-title:pt-0;
     @apply has-data-[slot=code-block-command]:pt-0;
 
@@ -1042,7 +1042,7 @@ This mock response validates:
   }
 
   [data-rehype-pretty-code-title] {
-    @apply flex items-center gap-3 py-2.5 pr-8.5 pl-3 font-mono text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground;
+    @apply text-muted-foreground [&_svg]:text-muted-foreground flex items-center gap-3 py-2.5 pr-8.5 pl-3 font-mono text-sm [&_svg]:size-4 [&_svg]:shrink-0;
   }
 
   [data-line-numbers] {
@@ -1056,15 +1056,15 @@ This mock response validates:
   [data-line-numbers] [data-line]::before {
     counter-increment: line;
     content: counter(line);
-    @apply sticky left-0 z-1 inline-block w-16 bg-code pe-6 text-right text-sm text-code-number;
+    @apply bg-code text-code-number sticky left-0 z-1 inline-block w-16 pe-6 text-right text-sm;
   }
 
   [data-highlighted-line] {
-    @apply relative after:pointer-events-none after:absolute after:inset-0 after:z-2 after:bg-code-highlight;
+    @apply after:bg-code-highlight relative after:pointer-events-none after:absolute after:inset-0 after:z-2;
   }
 
   [data-highlighted-chars] {
-    @apply relative bg-transparent before:pointer-events-none before:absolute before:inset-0 before:rounded-sm before:bg-code-highlight;
+    @apply before:bg-code-highlight relative bg-transparent before:pointer-events-none before:absolute before:inset-0 before:rounded-sm;
   }
 
   [data-fade-overlay] {

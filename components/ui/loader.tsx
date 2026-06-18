@@ -1,7 +1,7 @@
 export default function Loader() {
   return (
     <>
-      <div className="relative w-[18px] aspect-square text-primary loader" />
+      <div className="text-primary loader relative aspect-square w-[18px]" />
 
       <style jsx>{`
         .loader {
@@ -40,24 +40,21 @@ export default function Loader() {
 
         @keyframes l7-1 {
           49.99% {
-            transform: scale(var(--s, 1)) perspective(150px)
-              rotateX(-90deg);
+            transform: scale(var(--s, 1)) perspective(150px) rotateX(-90deg);
             filter: grayscale(0);
           }
 
           50% {
-            transform: scale(var(--s, 1)) perspective(150px)
-              rotateX(-90deg);
+            transform: scale(var(--s, 1)) perspective(150px) rotateX(-90deg);
             filter: grayscale(0.8);
           }
 
           100% {
-            transform: scale(var(--s, 1)) perspective(150px)
-              rotateX(-180deg);
+            transform: scale(var(--s, 1)) perspective(150px) rotateX(-180deg);
             filter: grayscale(0.8);
           }
         }
       `}</style>
     </>
-  );
+  )
 }

@@ -16,7 +16,7 @@ function Prose({
     <Comp
       data-slot="prose"
       className={cn(
-        "prose max-w-none prose-rehman prose-zinc dark:prose-invert",
+        "prose prose-rehman prose-zinc dark:prose-invert max-w-none",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ function ProseMono({
 }: React.ComponentProps<typeof Prose>) {
   return (
     <Prose
-      className={cn("prose-sm font-mono text-foreground", className)}
+      className={cn("prose-sm text-foreground font-mono", className)}
       {...props}
     />
   )
@@ -42,7 +42,11 @@ function Code({ className, ...props }: React.ComponentProps<"code">) {
   return (
     <code
       data-slot={isCodeBlock ? "code-block" : "code-inline"}
-      className={cn(!isCodeBlock && "not-prose code-inline","bg-red-500", className)}
+      className={cn(
+        !isCodeBlock && "not-prose code-inline",
+        "bg-red-500",
+        className
+      )}
       {...props}
     />
   )
