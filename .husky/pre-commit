@@ -1,6 +1,6 @@
 echo "Running ⚓ lint-staged on staged files . . ."
 
-npm run lint:staged
+npm run lint
 
 echo "Linting Completed ✅ , Proceeding with type check . . ."
 
