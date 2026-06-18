@@ -26,9 +26,5 @@ export const MAIN_NAV: NavItem<Route>[] = [
 ]
 
 export const MOBILE_NAV: NavItem<Route>[] = [
-  {
-    title: "Home",
-    href: "/",
-  },
   ...MAIN_NAV,
 ]
