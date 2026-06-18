@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import Markdown from "markdown-to-jsx"
 import CodeBlock from "@/components/ui/code-block"
-import { options } from "@/app/configs/markdown-option"
 import { Main, MessageBubble, ChatText, ChatContent } from "@/components/chat"
 import { StripedSeparator } from "@/components/striped-separator"
 import Loader from "@/components/ui/loader"
@@ -178,7 +177,8 @@ export default function Home() {
                     <ChatContent className="">
                       {/* Answer */}
 
-                      <div className="prose prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-pink-600 prose-pre:bg-transparent prose-pre:px-6 prose-li:text-foreground max-w-none">
+                      {/* Added shadcn colors & tailwind config for typography */}
+                      <div className="prose dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-li:text-foreground prose-blockquote:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-code:text-primary prose-pre:bg-transparent max-w-none">
                         <div className="flex justify-start">
                           {item.loading && !item.answer ? (
                             <>
@@ -192,8 +192,6 @@ export default function Home() {
                               className="w-full"
                               options={{
                                 overrides: {
-                                  ...options,
-
                                   code: {
                                     component: ({ className, children }) => {
                                       const match = /language-(\w+)/.exec(
