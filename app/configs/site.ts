@@ -25,6 +25,4 @@ export const MAIN_NAV: NavItem<Route>[] = [
   },
 ]
 
-export const MOBILE_NAV: NavItem<Route>[] = [
-  ...MAIN_NAV,
-]
+export const MOBILE_NAV: NavItem<Route>[] = [...MAIN_NAV]
